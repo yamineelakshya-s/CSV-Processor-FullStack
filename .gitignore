@@ -1,0 +1,41 @@
+# Maven build output
+backend/target/
+*.jar
+*.war
+*.class
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+# Local secrets / overrides
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+backend/src/main/resources/application-local.properties
+
+# Local database dumps / backups (keep database/schema.sql tracked)
+*.sql.gz
+*.dump
+*.bak
+
+# Runtime uploaded and exported files (keep folders)
+uploads/*
+!uploads/.gitkeep
+exports/*
+!exports/.gitkeep
+data/

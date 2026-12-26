@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import History — CSV Processor</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+        <a href="../index.html" class="sidebar-brand">
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                    <path d="M14 2v6h6"/>
+                    <path d="M8 13h8M8 17h8M12 13v4"/>
+                </svg>
+            </div>
+            <div>
+                <div class="brand-title">CSV Processor</div>
+                <div class="brand-subtitle">Data Analytics Suite</div>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Workspace</div>
+            <a href="../index.html" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                    </svg>
+                </span>
+                <span>Dashboard</span>
+            </a>
+            <a href="upload.html" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </span>
+                <span>Upload CSV</span>
+            </a>
+            <a href="processing.html" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+                    </svg>
+                </span>
+                <span>Processing</span>
+            </a>
+            <a href="results.html" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M3 9h18M3 15h18M9 3v18"/>
+                    </svg>
+                </span>
+                <span>Results</span>
+            </a>
+            <a href="history.html" class="nav-link active" aria-current="page">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                        <path d="M3 3v5h5"/>
+                        <path d="M12 7v5l4 2"/>
+                    </svg>
+                </span>
+                <span>Import History</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-app-info">
+                <div class="sidebar-status-row">
+                    <span class="db-status-dot" id="dbDot" aria-hidden="true"></span>
+                    <span id="dbStatusText">Checking backend...</span>
+                </div>
+                <div class="sidebar-stack">Java 21 · Spring Boot 3.5 · JDBC · MySQL 8.4</div>
+                <div class="sidebar-version">Enterprise Edition · Local Workspace</div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <div class="topbar-heading">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="../index.html">Workspace</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span class="breadcrumb-current">Import History</span>
+                    </nav>
+                    <h1 class="page-title">Import History</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="connection-pill" id="backendStatusPill" role="status" aria-live="polite">
+                    <span class="db-status-dot" id="backendStatusDot" aria-hidden="true"></span>
+                    <span class="connection-pill-label" id="backendStatusLabel">Checking...</span>
+                </div>
+                <span class="topbar-divider" aria-hidden="true"></span>
+                <div class="profile-placeholder" aria-label="Local workspace mode (no login required)">
+                    <div class="profile-avatar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="profile-meta">
+                        <span class="profile-name">Local Workspace</span>
+                        <span class="profile-role">No Auth Mode</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <div id="historyAlert"></div>
+
+            <!-- Summary KPI Strip -->
+            <section class="kpi-grid kpi-grid-4" id="historySummaryKpis" aria-label="History Summary">
+                <article class="kpi-card kpi-primary">
+                    <div class="kpi-label">Total Imports</div>
+                    <div class="kpi-value" id="histTotalImports">—</div>
+                    <div class="kpi-sub">All recorded datasets</div>
+                </article>
+                <article class="kpi-card kpi-navy">
+                    <div class="kpi-label">Total Records</div>
+                    <div class="kpi-value" id="histTotalRows">—</div>
+                    <div class="kpi-sub">Rows across all imports</div>
+                </article>
+                <article class="kpi-card kpi-success">
+                    <div class="kpi-label">Valid Records</div>
+                    <div class="kpi-value" id="histTotalValid">—</div>
+                    <div class="kpi-sub">Passed validation</div>
+                </article>
+                <article class="kpi-card kpi-danger">
+                    <div class="kpi-label">Invalid Records</div>
+                    <div class="kpi-value" id="histTotalInvalid">—</div>
+                    <div class="kpi-sub">Errors or empty lines</div>
+                </article>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">All CSV Imports</h2>
+                        <div class="card-desc" id="historyCountMeta">Inspect dataset details, launch processing, export CSV, or manage existing imports.</div>
+                    </div>
+                    <div class="row-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="refreshHistoryBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+                            Refresh
+                        </button>
+                        <a href="upload.html" class="btn btn-primary btn-sm">+ Upload CSV</a>
+                    </div>
+                </div>
+
+                <!-- Search & Filter Bar -->
+                <div class="filter-bar mb-2">
+                    <div class="input-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" id="historySearchInput" class="input" placeholder="Search by filename or import ID..." aria-label="Search import history">
+                    </div>
+                    <select id="historyStatusFilter" class="select" aria-label="Filter by processing status">
+                        <option value="ALL">All Statuses</option>
+                        <option value="PROCESSED">PROCESSED</option>
+                        <option value="UPLOADED">UPLOADED</option>
+                        <option value="FAILED">FAILED</option>
+                    </select>
+                    <button type="button" class="btn btn-secondary btn-sm" id="historyResetFilterBtn">Clear</button>
+                </div>
+
+                <div id="historyTableContainer">
+                    <div class="loading-state"><span class="spinner"></span><span>Loading import history from MySQL...</span></div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- Import Details Modal (GET /api/csv/imports/{id} + GET /api/csv/results/{id}) -->
+<div class="modal-backdrop hidden" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsModalTitle">
+    <div class="modal-box modal-box-lg">
+        <div class="modal-header">
+            <div>
+                <h3 id="detailsModalTitle">Import Details</h3>
+                <p class="card-desc" id="detailsModalSubtitle"></p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-icon" id="closeDetailsModalBtn" aria-label="Close details modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div id="detailsModalBody"></div>
+        <div class="modal-actions">
+            <a href="processing.html" class="btn btn-secondary btn-sm" id="detailsProcessLink">Open Processing</a>
+            <a href="results.html" class="btn btn-primary btn-sm" id="detailsResultsLink">View Full Results</a>
+        </div>
+    </div>
+</div>
+
+<!-- Safe Delete Confirmation Modal (preserves existing DELETE /api/csv/imports/{id}) -->
+<div class="modal-backdrop hidden" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="deleteModalTitle">Delete Import?</h3>
+            <button type="button" class="btn btn-ghost btn-icon" id="closeDeleteModalBtn" aria-label="Close delete dialog">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <p id="deleteModalText">This will permanently remove this import and all associated records from MySQL.</p>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="cancelDeleteBtn">Cancel</button>
+            <button type="button" class="btn btn-danger btn-sm" id="confirmDeleteBtn">Delete Import</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/history.js"></script>
+</body>
+</html>

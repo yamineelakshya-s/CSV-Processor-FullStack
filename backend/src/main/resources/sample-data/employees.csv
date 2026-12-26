@@ -1,0 +1,15 @@
+ID,Name,Role,Status
+101,John,Developer,Active
+102,David,Tester,Inactive
+103,Sarah,Designer,Active
+104,Emily,Analyst,Active
+105,Michael,Developer,Inactive
+106,"Patel, Priya","Senior Developer, Java", active 
+107,Rohan,Team Lead,ACTIVE
+108,Nina,Developer,
+109,,QA Engineer,Active
+110,Oliver,Support
+111,Liam,Developer,Active,Bengaluru
+
+101,John,Developer,Active
+112,Sophia,"Project Manager, Agile",Inactive

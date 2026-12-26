@@ -1,0 +1,14 @@
+TransactionID,Product,Quantity,Amount
+T001,Wireless Mouse,5,2495.00
+T002,Mechanical Keyboard,2,6400.00
+T003,"Laptop, 15-inch",1,58500.00
+T004,Monitor 24-inch,3,37500.00
+T005,USB-C Hub,3,
+T006,External SSD 1TB,two,7200.00
+T007,Noise-Canceling Headset,4,invalid
+T008,,1,2500.00
+T009,Desk Lamp,5
+
+T001,Wireless Mouse,5,2495.00
+T010,Webcam HD,2,4200.00,Online
+T011,"Office Chair, Ergonomic",1,12999.00

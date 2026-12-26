@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing — CSV Processor</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+        <a href="../index.html" class="sidebar-brand">
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                    <path d="M14 2v6h6"/>
+                    <path d="M8 13h8M8 17h8M12 13v4"/>
+                </svg>
+            </div>
+            <div>
+                <div class="brand-title">CSV Processor</div>
+                <div class="brand-subtitle">Data Analytics Suite</div>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Workspace</div>
+            <a href="../index.html" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                    </svg>
+                </span>
+                <span>Dashboard</span>
+            </a>
+            <a href="upload.html" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </span>
+                <span>Upload CSV</span>
+            </a>
+            <a href="processing.html" class="nav-link active" aria-current="page">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+                    </svg>
+                </span>
+                <span>Processing</span>
+            </a>
+            <a href="results.html" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M3 9h18M3 15h18M9 3v18"/>
+                    </svg>
+                </span>
+                <span>Results</span>
+            </a>
+            <a href="history.html" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                        <path d="M3 3v5h5"/>
+                        <path d="M12 7v5l4 2"/>
+                    </svg>
+                </span>
+                <span>Import History</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-app-info">
+                <div class="sidebar-status-row">
+                    <span class="db-status-dot" id="dbDot" aria-hidden="true"></span>
+                    <span id="dbStatusText">Checking backend...</span>
+                </div>
+                <div class="sidebar-stack">Java 21 · Spring Boot 3.5 · JDBC · MySQL 8.4</div>
+                <div class="sidebar-version">Enterprise Edition · Local Workspace</div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <div class="topbar-heading">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="../index.html">Workspace</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span class="breadcrumb-current">Processing</span>
+                    </nav>
+                    <h1 class="page-title">Processing Workspace</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="connection-pill" id="backendStatusPill" role="status" aria-live="polite">
+                    <span class="db-status-dot" id="backendStatusDot" aria-hidden="true"></span>
+                    <span class="connection-pill-label" id="backendStatusLabel">Checking...</span>
+                </div>
+                <span class="topbar-divider" aria-hidden="true"></span>
+                <div class="profile-placeholder" aria-label="Local workspace mode (no login required)">
+                    <div class="profile-avatar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="profile-meta">
+                        <span class="profile-name">Local Workspace</span>
+                        <span class="profile-role">No Auth Mode</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <div id="processingAlert"></div>
+
+            <!-- Dataset Picker & Utility Actions -->
+            <section class="card mb-3">
+                <div class="dataset-toolbar">
+                    <div style="flex:1; min-width:260px; max-width:480px;">
+                        <label for="importSelect" class="form-label">Active Dataset</label>
+                        <select id="importSelect" class="select">
+                            <option value="">Loading datasets...</option>
+                        </select>
+                    </div>
+                    <div class="row-actions" style="flex-wrap:wrap;">
+                        <button type="button" class="btn btn-secondary btn-sm" id="runValidationBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                            Run Validation
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="runDuplicatesBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Detect Duplicates
+                        </button>
+                        <button type="button" class="btn btn-success btn-sm" id="exportProcessedBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Export CSV
+                        </button>
+                        <button type="button" class="btn btn-danger-outline btn-sm" id="exportErrorsBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Error Report
+                        </button>
+                        <a href="upload.html" class="btn btn-primary btn-sm">+ New CSV</a>
+                    </div>
+                </div>
+                <div class="dataset-meta-strip hidden" id="datasetMetaStrip"></div>
+            </section>
+
+            <!-- Live Execution Status Bar -->
+            <div class="exec-status-bar" role="status" aria-live="polite">
+                <div class="exec-status-left" id="execStatusText">
+                    <span class="badge badge-neutral">Ready</span>
+                    <span>Select a dataset and click any operation below to execute.</span>
+                </div>
+                <div id="execMetaRight" class="text-muted" style="font-size:12px;"></div>
+            </div>
+
+            <!-- 5 Core CSV Operations Grid -->
+            <section class="mb-3" aria-label="CSV Processing Operations">
+                <div class="section-heading">
+                    <h2 class="section-label">Core Java CSV Operations (5 Independent Tasks)</h2>
+                    <a href="results.html" class="btn btn-ghost btn-sm" id="viewAllResultsLink">View Saved Results →</a>
+                </div>
+
+                <div class="ops-grid">
+                    <!-- 1. ROW_ECHO -->
+                    <article class="op-card" data-op="ROW_ECHO" id="opCard-ROW_ECHO">
+                        <div>
+                            <div class="op-card-top">
+                                <div class="op-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 6h16M4 12h16M4 18h10"/>
+                                    </svg>
+                                </div>
+                                <span class="op-tag">ROW_ECHO</span>
+                            </div>
+                            <h4>CSV Row Echo</h4>
+                            <p>Reads each CSV line and wraps it safely in JSON-escaped row arrays without mutating fields.</p>
+                            <div class="op-format mt-1">{"row":["101,John,Developer,Active"]}</div>
+                        </div>
+                        <div>
+                            <div class="op-meta-row">
+                                <span id="opStatus-ROW_ECHO"><span class="badge badge-neutral">Idle</span></span>
+                                <span class="op-match-count" id="opCount-ROW_ECHO">—</span>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm mt-1 run-op-btn" style="width:100%;" data-op="ROW_ECHO">Run ROW_ECHO</button>
+                        </div>
+                    </article>
+
+                    <!-- 2. COLUMN_COUNTER -->
+                    <article class="op-card" data-op="COLUMN_COUNTER" id="opCard-COLUMN_COUNTER">
+                        <div>
+                            <div class="op-card-top">
+                                <div class="op-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                        <path d="M9 4v16M15 4v16"/>
+                                    </svg>
+                                </div>
+                                <span class="op-tag">COLUMN_COUNTER</span>
+                            </div>
+                            <h4>CSV Column Counter</h4>
+                            <p>Counts columns per row using quote-aware parsing while preserving trailing empty columns.</p>
+                            <div class="op-format mt-1">{"cols":["4"]}</div>
+                        </div>
+                        <div>
+                            <div class="op-meta-row">
+                                <span id="opStatus-COLUMN_COUNTER"><span class="badge badge-neutral">Idle</span></span>
+                                <span class="op-match-count" id="opCount-COLUMN_COUNTER">—</span>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm mt-1 run-op-btn" style="width:100%;" data-op="COLUMN_COUNTER">Run COLUMN_COUNTER</button>
+                        </div>
+                    </article>
+
+                    <!-- 3. NAME_EXTRACTOR -->
+                    <article class="op-card" data-op="NAME_EXTRACTOR" id="opCard-NAME_EXTRACTOR">
+                        <div>
+                            <div class="op-card-top">
+                                <div class="op-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                </div>
+                                <span class="op-tag">NAME_EXTRACTOR</span>
+                            </div>
+                            <h4>CSV Name Extractor</h4>
+                            <p>Extracts the <strong>Name</strong> column safely from each row and handles missing entries gracefully.</p>
+                            <div class="op-format mt-1">{"name":["John"]}</div>
+                        </div>
+                        <div>
+                            <div class="op-meta-row">
+                                <span id="opStatus-NAME_EXTRACTOR"><span class="badge badge-neutral">Idle</span></span>
+                                <span class="op-match-count" id="opCount-NAME_EXTRACTOR">—</span>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm mt-1 run-op-btn" style="width:100%;" data-op="NAME_EXTRACTOR">Run NAME_EXTRACTOR</button>
+                        </div>
+                    </article>
+
+                    <!-- 4. ACTIVE_FILTER -->
+                    <article class="op-card" data-op="ACTIVE_FILTER" id="opCard-ACTIVE_FILTER">
+                        <div>
+                            <div class="op-card-top">
+                                <div class="op-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                                    </svg>
+                                </div>
+                                <span class="op-tag">ACTIVE_FILTER</span>
+                            </div>
+                            <h4>CSV Active Filter</h4>
+                            <p>Filters rows where Status equals <strong>Active</strong> (trimmed and case-insensitive match).</p>
+                            <div class="op-format mt-1">{"status":["active"]}</div>
+                        </div>
+                        <div>
+                            <div class="op-meta-row">
+                                <span id="opStatus-ACTIVE_FILTER"><span class="badge badge-neutral">Idle</span></span>
+                                <span class="op-match-count" id="opCount-ACTIVE_FILTER">—</span>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm mt-1 run-op-btn" style="width:100%;" data-op="ACTIVE_FILTER">Run ACTIVE_FILTER</button>
+                        </div>
+                    </article>
+
+                    <!-- 5. SUMMARY_PROCESSOR -->
+                    <article class="op-card" data-op="SUMMARY_PROCESSOR" id="opCard-SUMMARY_PROCESSOR">
+                        <div>
+                            <div class="op-card-top">
+                                <div class="op-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                    </svg>
+                                </div>
+                                <span class="op-tag">SUMMARY_PROCESSOR</span>
+                            </div>
+                            <h4>CSV Summary Processor</h4>
+                            <p>Combines the first two columns of each record into concise <code>ID:NAME</code> summary entries.</p>
+                            <div class="op-format mt-1">{"csv":["101:John"]}</div>
+                        </div>
+                        <div>
+                            <div class="op-meta-row">
+                                <span id="opStatus-SUMMARY_PROCESSOR"><span class="badge badge-neutral">Idle</span></span>
+                                <span class="op-match-count" id="opCount-SUMMARY_PROCESSOR">—</span>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm mt-1 run-op-btn" style="width:100%;" data-op="SUMMARY_PROCESSOR">Run SUMMARY_PROCESSOR</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Output Workbench -->
+            <section class="card hidden" id="outputSection">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title" id="outputTitle">Operation Output</h2>
+                        <div class="card-desc" id="outputDesc"></div>
+                    </div>
+                    <div class="row-actions">
+                        <span class="badge badge-info badge-no-dot" id="outputCountBadge">0 rows</span>
+                        <button type="button" class="btn btn-secondary btn-sm" id="copyJsonBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Copy JSON
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="align-items:start;">
+                    <div>
+                        <div class="section-label mb-1">Structured Table Output</div>
+                        <div id="outputTableContainer"></div>
+                    </div>
+                    <div>
+                        <div class="section-label mb-1">Exact Report JSON Output</div>
+                        <pre class="json-viewer" id="outputJsonViewer"></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/processing.js"></script>
+</body>
+</html>

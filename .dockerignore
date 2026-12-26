@@ -1,0 +1,27 @@
+# Build artifacts
+backend/target/
+*.jar
+*.war
+*.class
+
+# Local runtime data & private uploads (NEVER bake into container image)
+uploads/*
+!uploads/.gitkeep
+exports/*
+!exports/.gitkeep
+
+# Local secrets & overrides
+backend/src/main/resources/application-local.properties
+.env
+.env.*
+
+# IDE, Git & logs
+.git/
+.gitignore
+.vscode/
+.idea/
+*.iml
+*.log
+Thumbs.db
+.DS_Store
+README.md
